@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header/header';
 import { Sidebar } from './components/sidebar/sidebar';
+import { Dashboard } from './components/dashboard/dashboard';
 
 export interface TodoItem {
   id: number;
@@ -13,7 +14,7 @@ export interface TodoItem {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FormsModule, NgFor, Header, Sidebar],
+  imports: [RouterOutlet, FormsModule, NgFor, Header, Sidebar, Dashboard],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

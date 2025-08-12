@@ -7,18 +7,24 @@
   <nav class="sidebar__nav">
     <ul class="sidebar__list">
       <li class="sidebar__item">
-        <mat-icon class="sidebar__icon">dashboard</mat-icon>
-        <span class="sidebar__link-text">Dashboard</span>
+        <a routerLink="/dashboard">
+          <mat-icon class="sidebar__icon">dashboard</mat-icon>
+          <span class="sidebar__link-text">Dashboard</span>
+        </a>
       </li>
 
       <li class="sidebar__item">
-        <mat-icon class="sidebar__icon">done_all</mat-icon>
-        <span class="sidebar__link-text">Tasks</span>
+        <a routerLink="/dashboard/tasks">
+          <mat-icon class="sidebar__icon">done_all</mat-icon>
+          <span class="sidebar__link-text">Tasks</span>
+        </a>
       </li>
 
       <li class="sidebar__item">
-        <mat-icon class="sidebar__icon">group</mat-icon>
-        <span class="sidebar__link-text">Users</span>
+        <a routerLink="/dashboard/users">
+          <mat-icon class="sidebar__icon">group</mat-icon>
+          <span class="sidebar__link-text">Users</span>
+        </a>
       </li>
 
       <li class="sidebar__item">
