@@ -3,9 +3,11 @@
 <button (click)="addTask()">+ New Task</button>
 <button>Filters</button>
 
+<p *ngIf="!todoItems().length">Loading...</p>
+
 <div class="card-content">
   <li
-    *ngFor="let todo of toDoList; let i = index"
+    *ngFor="let todo of todoItems(); let i = index"
     class="card"
     [class.completed]="todo.completed"
   >

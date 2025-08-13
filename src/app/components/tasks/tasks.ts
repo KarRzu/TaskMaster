@@ -1,6 +1,9 @@
 import { NgFor, NgIf } from '@angular/common';
-import { Component, NgModule } from '@angular/core';
+import { Component, inject, OnInit, signal, Signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { Todos, TodoType } from '../../services/todos';
+import { catchError } from 'rxjs';
+import { HttpClientModule } from '@angular/common/http';
 
 export type TaskType = {
   id: string;
@@ -13,12 +16,29 @@ export type TaskType = {
 @Component({
   selector: 'app-tasks',
   standalone: true,
-  imports: [NgIf, FormsModule, NgFor],
+  imports: [NgIf, FormsModule, NgFor, HttpClientModule],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css',
 })
-export class Tasks {
+export class Tasks implements OnInit {
+  todoServices = inject(Todos);
+  todoItems = signal<Array<TodoType>>([]);
+
   isModalOpen = false;
+
+  ngOnInit(): void {
+    this.todoServices
+      .getTodosFromApi()
+      .pipe(
+        catchError((err) => {
+          console.log(err);
+          throw err;
+        })
+      )
+      .subscribe((todos) => {
+        this.todoItems.set(todos);
+      });
+  }
 
   toDoList: TaskType[] = [];
   newTask: TaskType = {
@@ -47,7 +67,6 @@ export class Tasks {
   saveTask(): void {
     if (this.newTask.title.trim() !== '') {
       this.toDoList.push({ ...this.newTask });
-      console.log(this.newTask);
       this.newTask = {
         id: ' ',
         title: '',

@@ -2,19 +2,8 @@
   font-family: "Inter", sans-serif;
 }
 
-.layout {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-}
-
-.content-wrapper {
-  display: flex;
-  flex: 1;
-}
-
 .page-content {
-  flex: 1;
+  margin-top: 100px;
   display: flex;
   justify-content: center;
   align-items: center;
