@@ -12,6 +12,14 @@
   flex-direction: column;
 }
 
+a {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+}
+
 .sidebar__avatar-container {
   margin-top: 30px;
   width: 70px;
@@ -45,7 +53,8 @@ img {
   align-items: center;
   padding: 15px 25px;
   cursor: pointer;
-  transition: background 0.4s ease, color 0.4s ease, transform 0.4s ease;
+  transition: background 0.4s ease, color 0.4s ease, transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .sidebar__icon {
@@ -59,5 +68,6 @@ img {
 .sidebar__item:hover {
   background: #e0e7ff;
   color: #4212c5;
-  transform: translateX(5px);
+  transform: translateX(2px);
+  box-shadow: 2px 2px 8px rgba(66, 18, 197, 0.2);
 }
