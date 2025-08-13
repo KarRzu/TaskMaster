@@ -10,6 +10,12 @@
   border: 1px solid gainsboro;
   border-radius: 5px;
   width: 350px;
+  list-style: none;
+}
+
+.card.completed span {
+  text-decoration: line-through;
+  color: #888;
 }
 
 button {

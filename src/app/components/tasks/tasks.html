@@ -4,21 +4,36 @@
 <button>Filters</button>
 
 <div class="card-content">
-  <div class="card"><input type="checkbox" />Finish user onboarding</div>
-  <div class="card"><input type="checkbox" />Finish user onboarding</div>
-  <div class="card"><input type="checkbox" />Finish user onboarding</div>
+  <li
+    *ngFor="let todo of toDoList; let i = index"
+    class="card"
+    [class.completed]="todo.completed"
+  >
+    <input
+      type="checkbox"
+      (change)="toogleCompleted(i)"
+      [checked]="todo.completed"
+    />
+    <span>{{ todo.title }}</span>
+  </li>
 </div>
 
 <div class="modal-backdrop" *ngIf="isModalOpen">
-  <form class="task-form">
+  <form class="task-form" #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)">
     <label for="title">Task Title</label>
-    <input type="text" name="title" placeholder="Enter task title" />
+    <input
+      type="text"
+      name="title"
+      placeholder="Enter task title"
+      [(ngModel)]="newTask.title"
+      required
+    />
 
     <label for="dueDate">Due Date</label>
-    <input type="date" name="dueDate" />
+    <input type="date" name="dueDate" [(ngModel)]="newTask.dueDate" required />
 
     <label for="priority">Priority</label>
-    <select name="priority">
+    <select name="priority" [(ngModel)]="newTask.priority" required>
       <option value="low">Low</option>
       <option value="normal" selected>Normal</option>
       <option value="high">High</option>
