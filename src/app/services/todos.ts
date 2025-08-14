@@ -27,4 +27,14 @@ export class Todos {
     const url = 'https://freeapi.miniprojectideas.com/api/JWT/CreateNewTask';
     return this.http.post(url, todo);
   }
+
+  deleteTodo(id: number) {
+    const url = 'https://freeapi.miniprojectideas.com/api/JWT/DeleteTask';
+    return this.http.delete(url, { body: { itemId: id } });
+  }
+
+  updateTodo(todo: TodoType) {
+    const url = 'https://freeapi.miniprojectideas.com/api/JWT/UpdateTask';
+    return this.http.put(url, todo);
+  }
 }

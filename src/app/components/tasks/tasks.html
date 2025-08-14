@@ -18,26 +18,32 @@
     />
     <span>{{ todo.taskName }}</span>
     <span>{{ todo.taskDescription }}</span>
+    <button (click)="deleteTask(todo.itemId)">Delete</button>
+    <button (click)="editTask(todo)">Update</button>
   </li>
 </div>
 
 <div class="modal-backdrop" *ngIf="isModalOpen">
   <form class="task-form" #taskForm="ngForm" (ngSubmit)="onSaveTodo(taskForm)">
     <label for="title">Task Title</label>
-    <input type="text" name="title" [(ngModel)]="newTodo.taskName" required />
+    <input
+      type="text"
+      name="title"
+      [(ngModel)]="newTodo.taskName"
+      required
+      placeholder="Enter task name..."
+    />
 
     <label for="dueDate">Due Date</label>
     <input type="date" name="dueDate" [(ngModel)]="newTodo.dueDate" required />
 
     <label for="desc">Description</label>
-    <input type="text" name="desc" [(ngModel)]="newTodo.taskDescription" />
-
-    <!-- <label for="priority">Priority</label>
-    <select name="priority" [(ngModel)]="newTask.priority" required>
-      <option value="low">Low</option>
-      <option value="normal" selected>Normal</option>
-      <option value="high">High</option>
-    </select> -->
+    <input
+      type="text"
+      name="desc"
+      [(ngModel)]="newTodo.taskDescription"
+      placeholder="Enter description..."
+    />
 
     <div class="form-actions">
       <button type="submit" class="btn-primary">Save Task</button>

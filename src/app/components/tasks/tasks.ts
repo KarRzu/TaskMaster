@@ -18,6 +18,8 @@ export class Tasks implements OnInit {
 
   isModalOpen = false;
 
+  selectedTodo: TodoType | null = null;
+
   newTodo: TodoType = {
     itemId: 0,
     taskName: '',
@@ -66,16 +68,51 @@ export class Tasks implements OnInit {
       completedOn: new Date().toISOString(),
     };
 
-    this.todoServices.createTodo(todoToSend).subscribe((res: any) => {
-      if (res.result) {
-        alert('Todo created successfully!');
-        this.closeModal();
-        this.loadTasks();
-        form.resetForm();
-      } else {
-        alert(res.message);
-      }
-    });
+    if (this.selectedTodo) {
+      this.todoServices.updateTodo(todoToSend).subscribe((res: any) => {
+        if (res.result) {
+          this.todoItems.update((items) =>
+            items.map((item) =>
+              item.itemId === todoToSend.itemId ? todoToSend : item
+            )
+          );
+          this.closeModal();
+        }
+      });
+    } else {
+      this.todoServices.createTodo(todoToSend).subscribe((res: any) => {
+        if (res.result) {
+          alert('Todo created successfully!');
+          this.closeModal();
+          this.loadTasks();
+          form.resetForm();
+        } else {
+          alert(res.message);
+        }
+      });
+    }
+  }
+
+  deleteTask(id: number) {
+    this.todoServices
+      .deleteTodo(id)
+      .pipe(
+        catchError((err) => {
+          console.log(err);
+          throw err;
+        })
+      )
+      .subscribe(() => {
+        this.todoItems.update((items) =>
+          items.filter((todo) => todo.itemId !== id)
+        );
+      });
+  }
+
+  editTask(todo: TodoType) {
+    this.selectedTodo = todo;
+    this.newTodo = { ...todo };
+    this.isModalOpen = true;
   }
 
   toogleCompleted(id: number): void {
