@@ -2,10 +2,14 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 export type TodoType = {
-  id: number;
-  userId: number;
-  title: string;
-  completed: boolean;
+  itemId: number;
+  taskName: string;
+  taskDescription: string;
+  dueDate: string;
+  createdOn: string;
+  isCompleted: boolean;
+  tags: string;
+  completedOn: string;
 };
 
 @Injectable({
@@ -15,7 +19,12 @@ export class Todos {
   http = inject(HttpClient);
 
   getTodosFromApi() {
-    const url = 'https://jsonplaceholder.typicode.com/todos';
-    return this.http.get<Array<TodoType>>(url);
+    const url = 'https://freeapi.miniprojectideas.com/api/JWT/GetAllTaskList';
+    return this.http.get<{ data: Array<TodoType> }>(url);
+  }
+
+  createTodo(todo: TodoType) {
+    const url = 'https://freeapi.miniprojectideas.com/api/JWT/CreateNewTask';
+    return this.http.post(url, todo);
   }
 }

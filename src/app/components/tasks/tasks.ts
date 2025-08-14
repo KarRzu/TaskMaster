@@ -1,17 +1,9 @@
 import { NgFor, NgIf } from '@angular/common';
-import { Component, inject, OnInit, signal, Signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Todos, TodoType } from '../../services/todos';
 import { catchError } from 'rxjs';
 import { HttpClientModule } from '@angular/common/http';
-
-export type TaskType = {
-  id: string;
-  completed: boolean;
-  title: string;
-  dueDate: string;
-  priority: string;
-};
 
 @Component({
   selector: 'app-tasks',
@@ -26,7 +18,22 @@ export class Tasks implements OnInit {
 
   isModalOpen = false;
 
+  newTodo: TodoType = {
+    itemId: 0,
+    taskName: '',
+    taskDescription: '',
+    dueDate: '',
+    isCompleted: false,
+    createdOn: '',
+    tags: '',
+    completedOn: '',
+  };
+
   ngOnInit(): void {
+    this.loadTasks();
+  }
+
+  loadTasks() {
     this.todoServices
       .getTodosFromApi()
       .pipe(
@@ -35,19 +42,10 @@ export class Tasks implements OnInit {
           throw err;
         })
       )
-      .subscribe((todos) => {
-        this.todoItems.set(todos);
+      .subscribe((res: any) => {
+        this.todoItems.set(res.data);
       });
   }
-
-  toDoList: TaskType[] = [];
-  newTask: TaskType = {
-    title: '',
-    dueDate: '',
-    priority: 'normal',
-    id: '',
-    completed: false,
-  };
 
   addTask(): void {
     this.isModalOpen = true;
@@ -57,28 +55,30 @@ export class Tasks implements OnInit {
     this.isModalOpen = false;
   }
 
-  onSubmit(form: NgForm) {
-    if (form.valid) {
-      this.saveTask();
-      form.resetForm();
-    }
-  }
+  onSaveTodo(form: NgForm) {
+    if (form.invalid) return;
 
-  saveTask(): void {
-    if (this.newTask.title.trim() !== '') {
-      this.toDoList.push({ ...this.newTask });
-      this.newTask = {
-        id: ' ',
-        title: '',
-        dueDate: '',
-        priority: 'normal',
-        completed: false,
-      };
-    }
-    this.closeModal();
+    const todoToSend = {
+      ...this.newTodo,
+      tags: this.newTodo.tags || 'none',
+      taskDescription: this.newTodo.taskDescription || 'No description',
+      createdOn: new Date().toISOString(),
+      completedOn: new Date().toISOString(),
+    };
+
+    this.todoServices.createTodo(todoToSend).subscribe((res: any) => {
+      if (res.result) {
+        alert('Todo created successfully!');
+        this.closeModal();
+        this.loadTasks();
+        form.resetForm();
+      } else {
+        alert(res.message);
+      }
+    });
   }
 
   toogleCompleted(id: number): void {
-    this.toDoList[id].completed = !this.toDoList[id].completed;
+    this.todoItems()[id].isCompleted = !this.todoItems()[id].isCompleted;
   }
 }

@@ -9,37 +9,35 @@
   <li
     *ngFor="let todo of todoItems(); let i = index"
     class="card"
-    [class.completed]="todo.completed"
+    [class.completed]="todo.isCompleted"
   >
     <input
       type="checkbox"
       (change)="toogleCompleted(i)"
-      [checked]="todo.completed"
+      [checked]="todo.isCompleted"
     />
-    <span>{{ todo.title }}</span>
+    <span>{{ todo.taskName }}</span>
+    <span>{{ todo.taskDescription }}</span>
   </li>
 </div>
 
 <div class="modal-backdrop" *ngIf="isModalOpen">
-  <form class="task-form" #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)">
+  <form class="task-form" #taskForm="ngForm" (ngSubmit)="onSaveTodo(taskForm)">
     <label for="title">Task Title</label>
-    <input
-      type="text"
-      name="title"
-      placeholder="Enter task title"
-      [(ngModel)]="newTask.title"
-      required
-    />
+    <input type="text" name="title" [(ngModel)]="newTodo.taskName" required />
 
     <label for="dueDate">Due Date</label>
-    <input type="date" name="dueDate" [(ngModel)]="newTask.dueDate" required />
+    <input type="date" name="dueDate" [(ngModel)]="newTodo.dueDate" required />
 
-    <label for="priority">Priority</label>
+    <label for="desc">Description</label>
+    <input type="text" name="desc" [(ngModel)]="newTodo.taskDescription" />
+
+    <!-- <label for="priority">Priority</label>
     <select name="priority" [(ngModel)]="newTask.priority" required>
       <option value="low">Low</option>
       <option value="normal" selected>Normal</option>
       <option value="high">High</option>
-    </select>
+    </select> -->
 
     <div class="form-actions">
       <button type="submit" class="btn-primary">Save Task</button>
